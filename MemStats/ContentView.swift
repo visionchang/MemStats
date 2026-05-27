@@ -10,15 +10,12 @@ struct ContentView: View {
     var body: some View {
         VStack(spacing: 12) {
             HStack {
-                Text("App Memory Usage")
-                    .font(.title2)
-                    .bold()
-                Spacer()
                 if let updatedAt = viewModel.lastUpdatedAt {
                     Text("Updated \(updatedAt.formatted(date: .omitted, time: .standard))")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
+                Spacer()
                 Button("Refresh") {
                     viewModel.refresh()
                 }
