@@ -1,32 +1,16 @@
-//
-//  MemStatsApp.swift
-//  MemStats
-//
-//  Created by 张佳航 on 2026/5/26.
-//
-
 import SwiftUI
-import SwiftData
+import WidgetKit
 
 @main
 struct MemStatsApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
-
     var body: some Scene {
-        WindowGroup {
+        Window("MemStats", id: "main-window") {
             ContentView()
         }
-        .modelContainer(sharedModelContainer)
+        .defaultSize(width: 310, height: 520)
+    }
+
+    init() {
+        WidgetCenter.shared.reloadAllTimelines()
     }
 }
